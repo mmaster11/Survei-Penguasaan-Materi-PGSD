@@ -1,0 +1,70 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survei Penguasaan Materi SD Kelas 4–6</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f4;--card:#fff;--ink:#14282f;--mut:#51666e;--line:#cbd8dc;--acc:#0b6e69;--on:#fff;--err:#b3261e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1b1f;--card:#172a30;--ink:#e6f0f2;--mut:#a3b9bf;--line:#325058;--acc:#5cc8bd;--on:#06201e;--err:#ffb4ab}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.5rem 1rem 4rem}h1{font-size:1.7rem;line-height:1.25}h2{font-size:1.15rem;margin:2rem 0 .5rem}
+.box,fieldset{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;margin:0 0 .75rem;min-width:0}
+label.f{display:block;margin-bottom:.75rem}input[type=text],input[type=date],textarea{display:block;width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.6rem}
+legend{float:left;width:100%;margin-bottom:.6rem}legend+div{clear:both;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.o input{position:absolute;opacity:0}.o span{display:block;text-align:center;border:1px solid var(--line);border-radius:6px;padding:.55rem;font-weight:700;cursor:pointer}
+.o input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--on)}.o input:focus-visible+span{outline:3px solid var(--ink)}
+.miss{border:2px solid var(--err)}#bar{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:.5rem 1rem;font-size:.9rem}progress{width:100%;accent-color:var(--acc)}
+button{width:100%;font:inherit;font-weight:700;background:var(--acc);color:var(--on);border:0;border-radius:6px;padding:.85rem;cursor:pointer}button:disabled{opacity:.6}
+#msg{color:var(--err);font-weight:700}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid var(--line);padding:.4rem;vertical-align:top}small{color:var(--mut)}
+</style></head><body>
+<div id="bar"><span id="count"></span><progress id="pg" max="50" value="0" aria-label="Kemajuan pengisian"></progress><small>1 Belum, 2 Kurang, 3 Menguasai, 4 Sangat menguasai</small></div>
+<main>
+<h1>Pemetaan Penguasaan Materi Sekolah Dasar Kelas 4–6</h1>
+<form id="f" novalidate>
+<p>Lembar swaevaluasi mahasiswa PGSD. Pilih satu skor untuk setiap pernyataan sesuai kemampuan Anda saat ini. Tidak ada jawaban benar atau salah dan jawaban tidak memengaruhi nilai mata kuliah, jadi isilah sejujurnya. Data Anda direkap pada spreadsheet program studi.</p>
+<div class="box"><p><b>1</b> Belum menguasai: saya belum paham atau belum pernah mencobanya.<br><b>2</b> Kurang menguasai: saya paham sebagian dan masih perlu banyak belajar.<br><b>3</b> Menguasai: saya paham dan dapat menjelaskan atau melakukannya dengan sedikit persiapan.<br><b>4</b> Sangat menguasai: saya dapat mengajarkannya dengan contoh dan meluruskan kesalahpahaman siswa.</p></div>
+<div class="box">
+<label class="f">Nama<input type="text" name="nama" required></label>
+<label class="f">NIM<input type="text" name="nim" required></label>
+<label class="f">Semester/kelas<input type="text" name="kelas" required></label>
+<label class="f">Tanggal<input type="date" name="tanggal" required></label></div>
+<div id="q"></div>
+<h2>Kesimpulan diri</h2>
+<div class="box"><label class="f">Tiga materi yang diprioritaskan<textarea name="prioritas" rows="3" required></textarea></label>
+<label class="f">Rencana belajar dan target waktu<textarea name="rencana" rows="3" required></textarea></label></div>
+<p id="msg" role="alert"></p><button id="send">Kirim jawaban</button>
+</form>
+<section id="hasil" hidden></section>
+</main>
+<script>
+// GANTI dengan URL Web App Apps Script (berakhiran /exec)
+const URL_SCRIPT="https://script.google.com/macros/s/AKfycbxfdBWW8ybyMX_r4PB8KZZ5_F09D9Qe7EsnH0Yjdbym6GsCCY4Gwm4hEt8A1_AdfkCc/exec";
+const ITEMS=["membaca, menulis, membandingkan, dan menjelaskan nilai tempat bilangan cacah sampai 1.000.000.", "menyelesaikan soal cerita yang melibatkan empat operasi hitung bilangan cacah.", "menentukan faktor, kelipatan, FPB, dan KPK serta menggunakannya dalam masalah sehari-hari.", "menjelaskan pecahan senilai dan pecahan campuran dengan benda konkret atau gambar.", "melakukan operasi pecahan dan menjelaskan alasan di balik langkahnya.", "mengubah dan membandingkan pecahan, desimal, dan persen.", "menemukan nilai yang belum diketahui serta aturan suatu pola bilangan.", "menyelesaikan masalah rasio satuan dalam konteks sehari-hari.", "menghitung keliling dan luas bangun datar, termasuk bangun gabungan.", "mengukur sudut dan menghitung durasi waktu.", "menjelaskan ciri kubus dan balok, tampak benda, serta lokasi pada peta berpetak.", "mengolah dan menafsirkan data serta menjelaskan peluang sederhana.", "menentukan ide pokok dan ide pendukung dalam teks informatif.", "menganalisis tokoh, alur, latar, dan amanat dalam teks sastra.", "membedakan fakta dan opini serta menarik simpulan dari bacaan atau simakan.", "menjelaskan makna kosakata baru berdasarkan konteks.", "menggunakan ejaan dan tanda baca sesuai EYD.", "menyusun kalimat efektif dan paragraf yang padu.", "menulis teks narasi, deskripsi, dan eksposisi sesuai strukturnya.", "memberi contoh cara berpidato atau presentasi dengan intonasi dan gestur yang tepat.", "memberi umpan balik yang membangun terhadap tulisan atau penampilan siswa.", "menjelaskan fungsi pancaindra dan sistem gerak manusia.", "menjelaskan sistem pernapasan, pencernaan, dan peredaran darah manusia.", "menjelaskan siklus hidup makhluk hidup dan upaya pelestariannya.", "menganalisis hubungan komponen biotik dan abiotik dalam ekosistem.", "menjelaskan perubahan wujud zat dan siklus air.", "menjelaskan jenis gaya, gejala magnet, dan pengaruhnya terhadap benda.", "menjelaskan perubahan bentuk energi, energi alternatif, dan penghematan energi.", "menjelaskan sifat cahaya dan bunyi melalui percobaan sederhana.", "menjelaskan tata surya serta dampak rotasi dan revolusi bumi.", "membaca peta serta menjelaskan letak dan kondisi geografis Indonesia.", "menjelaskan hubungan bentang alam dengan mata pencaharian masyarakat.", "menceritakan sejarah perjuangan pahlawan, termasuk dari daerah setempat.", "menjelaskan keragaman budaya dan kearifan lokal Indonesia.", "menjelaskan kebutuhan, keinginan, fungsi uang, dan kegiatan ekonomi.", "merancang penyelidikan sederhana dari pertanyaan, prediksi, sampai pengumpulan data.", "membimbing siswa menganalisis data, menyimpulkan, dan menyampaikan hasil berdasarkan bukti.", "menjelaskan sejarah perumusan Pancasila.", "menjelaskan makna tiap sila beserta contoh penerapannya.", "menjelaskan norma, aturan, hak, dan kewajiban warga negara.", "menjelaskan kedudukan UUD NRI Tahun 1945 dengan bahasa yang dipahami siswa SD.", "mengelola diskusi tentang keragaman dan persatuan secara adil dan menghargai perbedaan.", "menjelaskan wilayah NKRI dari lingkungan RT sampai provinsi serta pentingnya menjaga keutuhannya.", "memahami dan menggunakan ungkapan bahasa Inggris sehari-hari di kelas.", "membaca dan menulis teks bahasa Inggris pendek dan sederhana.", "menjelaskan berpikir komputasional (urutan, pola, algoritma) dengan contoh sederhana.", "menjelaskan penggunaan teknologi digital dan kecerdasan artifisial secara aman dan beretika.", "membimbing siswa berkarya pada minimal satu bidang seni (rupa, musik, tari, atau teater).", "memperagakan gerak dasar dan permainan sederhana dengan aman.", "menjelaskan kebugaran jasmani, pola hidup sehat, dan perubahan pada masa pubertas."];
+const DOM=[["Matematika",12],["Bahasa Indonesia",9],["IPAS: Ilmu Pengetahuan Alam",9],["IPAS: IPS dan Keterampilan Proses",7],["Pendidikan Pancasila",6],["Bahasa Inggris serta Koding dan KA",4],["Seni Budaya dan PJOK",3]];
+const $=id=>document.getElementById(id),f=$("f"),KEY="survei-sd46";
+let n=0,html="";
+DOM.forEach(([d,k],i)=>{html+=`<h2>${"ABCDEFG"[i]}. ${d}</h2>`;for(let j=0;j<k;j++){const x=++n;html+=`<fieldset id="s${x}"><legend>${x}. Saya mampu ${ITEMS[x-1]}</legend><div>${[1,2,3,4].map(v=>`<label class="o"><input type="radio" name="q${x}" value="${v}"><span>${v}</span></label>`).join("")}</div></fieldset>`}});
+$("q").innerHTML=html;
+const data=()=>Object.fromEntries(new FormData(f));
+function upd(){const d=data(),c=ITEMS.filter((_,i)=>d["q"+(i+1)]).length;$("pg").value=c;$("count").textContent=`${c} dari 50 butir terisi`}
+let id=Date.now().toString(36)+Math.random().toString(36).slice(2);
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){id=s.id;for(const[k,v]of Object.entries(s.d))if(f.elements[k])f.elements[k].value=v}}catch(e){}
+upd();
+f.addEventListener("input",e=>{e.target.closest("fieldset")?.classList.remove("miss");upd();try{localStorage.setItem(KEY,JSON.stringify({id,d:data()}))}catch(e){}});
+const kat=r=>r>=3.26?"Sangat kuat":r>=2.51?"Kuat":r>=1.76?"Lemah":"Sangat lemah";
+f.addEventListener("submit",async e=>{
+e.preventDefault();const d=data(),msg=$("msg");msg.textContent="";
+let first=null;
+ITEMS.forEach((_,i)=>{if(!d["q"+(i+1)]){const el=$("s"+(i+1));el.classList.add("miss");first=first||el}});
+const kosong=[...f.querySelectorAll("[required]")].find(x=>!x.value.trim());
+if(kosong||first){msg.textContent="Lengkapi identitas, seluruh butir, dan kesimpulan diri.";const t=kosong||first;t.scrollIntoView({block:"center"});if(kosong)kosong.focus();return}
+if(!URL_SCRIPT.startsWith("https://")){msg.textContent="Survei belum terhubung ke spreadsheet. Hubungi pengelola.";return}
+let s=0;const domain=DOM.map(([nama,k])=>{let t=0;for(let j=0;j<k;j++)t+=+d["q"+(++s)];const r=Math.round(t/k*100)/100;return{nama,total:t,rata:r,kategori:kat(r)}});
+const urut=[...domain].sort((a,b)=>b.rata-a.rata);
+const payload={id,...d,domain,terkuat:urut.slice(0,2).map(x=>x.nama).join("; "),terlemah:urut.slice(-2).reverse().map(x=>x.nama).join("; "),rendah:ITEMS.map((_,i)=>i+1).filter(i=>d["q"+i]<3).join(", ")};
+const b=$("send");b.disabled=true;b.textContent="Mengirim…";
+try{const res=await(await fetch(URL_SCRIPT,{method:"POST",body:JSON.stringify(payload)})).json();if(!res.ok)throw 0;
+try{localStorage.removeItem(KEY)}catch(e){}
+f.hidden=true;$("bar").hidden=true;const h=$("hasil");h.hidden=false;
+h.innerHTML=`<h2>Jawaban terkirim. Berikut peta kekuatan diri Anda.</h2><div class="box"><table>${domain.map(x=>`<tr><td>${x.nama}</td><td><b>${x.rata.toFixed(2)}</b></td><td>${x.kategori}</td></tr>`).join("")}</table><p>Terkuat: ${payload.terkuat}<br>Terlemah: ${payload.terlemah}<br>Butir bernilai 1 atau 2: ${payload.rendah||"tidak ada"}</p></div>`;scrollTo(0,0)}
+catch(err){msg.textContent="Jawaban belum terkirim. Periksa koneksi internet, lalu tekan Kirim jawaban lagi.";b.disabled=false;b.textContent="Kirim jawaban"}
+});
+</script></body></html>
